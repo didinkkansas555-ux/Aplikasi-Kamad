@@ -418,7 +418,8 @@ nav button {
       D = normalizeData(D);
       const navItems = [['ringkas','Ringkasan'], ...Object.entries(M).map(([k,v]) => [k,v[0]]), ['laporan','Laporan'], ['cadangan','Cadangan']];
       $('#nav').innerHTML = navItems.map(([k,n]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${esc(n)}</button>`).join('');
-
+      $('#nav button.on')?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      
       if (tab === 'ringkas') {
         const saldo = D.uang.reduce((a,r) => a + (r.Jenis === 'Masuk' ? 1 : -1) * (+r.Jumlah || 0), 0);
         const hadir = D.absen.filter(r => r.Tanggal === today());
