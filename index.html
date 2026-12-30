@@ -41,7 +41,6 @@ siswa:['Siswa',['Nama','NISN','Kelas','Peminatan:Umum|MIPA|IPS|Bahasa|Keagamaan'
 alumni:['Lulusan',['Nama','Tahun lulus@number','Tujuan:PTKIN|PTN|PTS|Pesantren|Bekerja|Belum diketahui','Kampus/Tempat']],
 absen:['Kehadiran',['Tanggal@date','Nama','Kelompok:Guru/Staf|Siswa','Keterangan:Hadir|Izin|Sakit|Alpa']],
 uang:['Keuangan',['Tanggal@date','Uraian','Sumber:BOS|Komite|Lainnya','Jenis:Masuk|Keluar','Jumlah@number']],
-bayar:['Pembayaran Siswa',['Tanggal@date','Nama','Kelas','Jenis:SPP|Komite|Kegiatan|Lainnya','Jumlah@number']],
 agenda:['Agenda',['Tanggal@date','Kegiatan','Tempat','Penanggung jawab']],
 supervisi:['Supervisi',['Tanggal@date','Guru','Mapel','Nilai@number','Tindak lanjut']],
 surat:['Surat',['Tanggal@date','Nomor','Perihal','Jenis:Masuk|Keluar','Status:Belum diproses|Selesai']],
@@ -75,8 +74,8 @@ $('#main').insertAdjacentHTML('beforeend','<div class="box"><h2>Siswa aktif per 
 return}
 if(tab=='laporan'){
 const m=k=>D[k].filter(r=>String(r.Tanggal).startsWith(bln)),sum=a=>a.reduce((t,r)=>t+(+r.Jumlah||0),0),ab=m('absen'),sv=m('supervisi');
-const st=[...['Hadir','Izin','Sakit','Alpa'].map(x=>[x,ab.filter(r=>r.Keterangan==x).length]),['Kas masuk',rp(sum(m('uang').filter(r=>r.Jenis=='Masuk')))],['Kas keluar',rp(sum(m('uang').filter(r=>r.Jenis=='Keluar')))],['Pembayaran siswa',rp(sum(m('bayar')))],['Rata-rata nilai supervisi',sv.length?(sv.reduce((t,r)=>t+(+r.Nilai||0),0)/sv.length).toFixed(1):'-']];
-$('#main').innerHTML=`<div class="box"><h2>Laporan bulan ${esc(bln)}</h2><label>Pilih bulan<input type="month" id="bln" value="${esc(bln)}"></label></div><div class="stats">`+st.map(s=>`<div>${s[0]}<b>${s[1]}</b></div>`).join('')+'</div>'+['uang','bayar','agenda','supervisi','surat'].map(k=>`<div class="box"><h2>${M[k][0]}</h2>${table(k,m(k))}</div>`).join('');
+const st=[...['Hadir','Izin','Sakit','Alpa'].map(x=>[x,ab.filter(r=>r.Keterangan==x).length]),['Kas masuk',rp(sum(m('uang').filter(r=>r.Jenis=='Masuk')))],['Kas keluar',rp(sum(m('uang').filter(r=>r.Jenis=='Keluar')))],['Rata-rata nilai supervisi',sv.length?(sv.reduce((t,r)=>t+(+r.Nilai||0),0)/sv.length).toFixed(1):'-']];
+$('#main').innerHTML=`<div class="box"><h2>Laporan bulan ${esc(bln)}</h2><label>Pilih bulan<input type="month" id="bln" value="${esc(bln)}"></label></div><div class="stats">`+st.map(s=>`<div>${s[0]}<b>${s[1]}</b></div>`).join('')+'</div>'+['uang','agenda','supervisi','surat'].map(k=>`<div class="box"><h2>${M[k][0]}</h2>${table(k,m(k))}</div>`).join('');
 const rk={};ab.forEach(r=>{const key=r.Kelompok+'|'+r.Nama;rk[key]=rk[key]||{n:r.Nama,k:r.Kelompok,Hadir:0,Izin:0,Sakit:0,Alpa:0};rk[key][r.Keterangan]++});
 const ket=['Hadir','Izin','Sakit','Alpa'];
 $('#main').insertAdjacentHTML('beforeend','<div class="box"><h2>Rekap kehadiran per orang</h2>'+(ab.length?'<div class="wrap"><table><tr><th>Nama<th>Kelompok<th>'+ket.join('<th>')+'</tr>'+Object.values(rk).sort((a,b)=>a.k.localeCompare(b.k)||String(a.n).localeCompare(String(b.n))).map(o=>'<tr><td>'+esc(o.n)+'<td>'+esc(o.k)+ket.map(x=>'<td>'+o[x]).join('')+'</tr>').join('')+'</table></div>':'<p>Belum ada data.</p>')+'</div><p style="margin-top:32px">Mengetahui,<br>Kepala Madrasah<br><br><br><br>(..............................)</p>');
