@@ -63,6 +63,7 @@ if(!rows.length)return '<p>Belum ada data.</p>';
 return '<div class="wrap"><table><tr>'+f.map(x=>'<th>'+name(x)).join('')+(act?'<th class="act">':'')+'</tr>'+rows.map(r=>'<tr>'+f.map(x=>'<td>'+esc(r[name(x)])).join('')+(act?`<td class="act"><button data-e="${D[k].indexOf(r)}">Ubah</button> <button data-d="${D[k].indexOf(r)}">Hapus</button>`:'')+'</tr>').join('')+'</table></div>';
 }
 function render(){
+  D.siswa = (D.siswa || []).map(r => ({ ...r, Nama: r.Nama || r.nama || '', Kelas: r.Kelas || r.kelas || '', Peminatan: r.Peminatan || r.peminatan || '', Status: r.Status || r.status || 'Aktif' }));
 $('#nav').innerHTML=[['ringkas','Ringkasan'],...Object.entries(M).map(([k,v])=>[k,v[0]]),['laporan','Laporan'],['cadangan','Cadangan']].map(([k,n])=>`<button data-t="${k}" class="${k==tab?'on':''}">${n}</button>`).join('');
 if(tab=='ringkas'){
 const saldo=D.uang.reduce((a,r)=>a+(r.Jenis=='Masuk'?1:-1)*(+r.Jumlah||0),0);
