@@ -60,43 +60,46 @@
     font-size: 0.85rem;
   }
 
-  /* Navigasi horizontal di bawah header */
-  nav {
-    background: var(--card);
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 10px 24px;
-    position: sticky;
-    top: 0;
-    z-index: 20;
-  }
+  /* Navigasi rel geser ke samping */
+nav {
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-wrap: nowrap;          /* cegah menu turun ke baris baru */
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  overflow-x: auto;           /* aktifkan rel geser horizontal */
+  overflow-y: hidden;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;      /* scrollbar tipis di Firefox */
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
 
-  nav button {
-    background: transparent;
-    border: 1px solid transparent;
-    color: var(--muted);
-    padding: 7px 13px;
-    border-radius: 999px;
-    cursor: pointer;
-    font: inherit;
-    font-size: 0.9rem;
-    transition: 0.15s ease;
-  }
+nav::-webkit-scrollbar {
+  height: 6px;
+}
 
-  nav button:hover {
-    background: var(--soft);
-    color: var(--brand-dark);
-  }
+nav::-webkit-scrollbar-thumb {
+  background: #b7d4ce;
+  border-radius: 999px;
+}
 
-  nav button.on {
-    background: var(--soft);
-    border-color: #99f6e4;
-    color: var(--brand-dark);
-    font-weight: 600;
-  }
-
+nav button {
+  flex: 0 0 auto;             /* pertahankan lebar tombol agar tidak menyusut */
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  transition: 0.15s ease;
+}
   main {
     max-width: 1280px;
     width: 100%;
